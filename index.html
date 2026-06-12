@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e50,#fc913a,#f9d423,#ff4e50);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    z-index:10;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+.countdown{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:20px;
+    min-width:120px;
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+
+.number{
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.label{
+    font-size:1rem;
+    margin-top:8px;
+}
+
+.birthday-message{
+    display:none;
+    font-size:4rem;
+    font-weight:bold;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    font-size:40px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎂 Basmala's Birthday 🎂</h1>
+
+    <p class="subtitle">
+        The big day is almost here!
+    </p>
+
+    <div class="countdown" id="countdown">
+        <div class="box">
+            <div class="number" id="days">0</div>
+            <div class="label">Days</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="hours">0</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="minutes">0</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="seconds">0</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+
+    <div class="birthday-message" id="birthdayMessage">
+        🎉 HAPPY BIRTHDAY! 🎉
+    </div>
+
+</div>
+
+<script>
+
+const birthdayName = "My Amazing Friend";
+
+const now = new Date();
+let targetYear = now.getFullYear();
+
+const birthdayDate = new Date(targetYear, 6, 27, 0, 0, 0);
+
+if(now > birthdayDate){
+    birthdayDate.setFullYear(targetYear + 1);
+}
+
+function updateCountdown(){
+
+    const currentTime = new Date();
+    const diff = birthdayDate - currentTime;
+
+    if(diff <= 0){
+
+        document.getElementById("countdown").style.display = "none";
+
+        const msg = document.getElementById("birthdayMessage");
+        msg.style.display = "block";
+        msg.innerHTML = `🎉 HAPPY BIRTHDAY ${birthdayName}! 🎂`;
+
+        return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function createBalloon(){
+
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.innerHTML = ["🎈","🎉","🎂","🎁"][Math.floor(Math.random()*4)];
+
+    balloon.style.left = Math.random()*100 + "vw";
+    balloon.style.animationDuration = (6 + Math.random()*6) + "s";
+
+    document.body.appendChild(balloon);
+
+    setTimeout(()=>{
+        balloon.remove();
+    },12000);
+}
+
+setInterval(createBalloon,800);
+
+</script>
+
+</body>
+</html>
